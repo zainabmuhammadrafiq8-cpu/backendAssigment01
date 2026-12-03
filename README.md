@@ -1,6 +1,6 @@
 # DummyJSON Clone — Full-Stack Data API & Documentation Portal
 
-A full-stack, mobile-responsive mock JSON API and documentation portal built with **Node.js**, **Express.js (ES Modules)**, **EJS**, and **MongoDB (`MongoClient`)**, ready for **Vercel** deployment.
+A full-stack, mobile-responsive mock JSON API and documentation portal built with **Node.js**, **Express.js (ES Modules)**, **EJS**, and **MongoDB (`MongoClient`)**, ready for **Vercel** deployment...
 
 ## Features
 - **RESTful API Endpoints (`GET`)**:
