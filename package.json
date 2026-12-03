@@ -1,0 +1,21 @@
+{
+  "name": "dummyjson-clone",
+  "version": "1.0.0",
+  "description": "Full-stack DummyJSON Clone with Node.js, Express, EJS, and native MongoDB MongoClient",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.21.1",
+    "mongodb": "^6.10.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

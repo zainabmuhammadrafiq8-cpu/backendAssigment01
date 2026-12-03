@@ -1,0 +1,53 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<main class="about-page">
+  <section class="about-hero">
+    <div class="container">
+      <span class="hero-pill">Full-Stack Web Engineering</span>
+      <h1>About DummyJSON Clone</h1>
+      <p class="lead">
+        A server-rendered RESTful mock data API and developer documentation portal built to accelerate frontend prototyping, UI testing, and API integration workflows.
+      </p>
+    </div>
+  </section>
+
+  <section class="container about-grid">
+    <div class="about-card">
+      <h2>Project Purpose</h2>
+      <p>
+        During frontend development, waiting for backend microservices or writing static placeholder arrays slows down iteration. This service provides instant, realistic JSON endpoints for <strong>Products</strong>, <strong>Users</strong>, <strong>Posts</strong>, and <strong>Recipes</strong> with built-in pagination and single-record lookup.
+      </p>
+    </div>
+
+    <div class="about-card">
+      <h2>System Architecture</h2>
+      <p>
+        The application follows a clean modular MVC-inspired structure using ES Modules (<code>import/export</code>). Express routes separate JSON REST API handlers (<code>/api/*</code>) from server-rendered EJS views (<code>/</code>, <code>/docs</code>, <code>/about</code>), deployed seamlessly on Vercel serverless functions.
+      </p>
+    </div>
+
+    <div class="about-card">
+      <h2>Tech Stack Used</h2>
+      <ul class="tech-list">
+        <li><strong>Runtime &amp; Server:</strong> Node.js &amp; Express.js (ES Modules)</li>
+        <li><strong>Database Driver:</strong> Native MongoDB Node.js Driver (<code>MongoClient</code>) with automatic database seeding</li>
+        <li><strong>Templating Engine:</strong> EJS (Embedded JavaScript) with reusable partials (<code>header.ejs</code>, <code>navbar.ejs</code>, <code>footer.ejs</code>)</li>
+        <li><strong>Hosting:</strong> Vercel Serverless Deployment</li>
+      </ul>
+    </div>
+
+    <div class="about-card">
+      <h2>Developer Information</h2>
+      <p>
+        Developed as a full-stack Web &amp; App Development assignment showcasing REST API design, MongoDB native driver integration, responsive CSS Grid/Flexbox layouts, and interactive documentation UX.
+      </p>
+      <div class="about-actions">
+        <a href="/docs" class="btn-primary">Explore API Docs &rarr;</a>
+        <a href="/" class="btn-secondary">Back to Home</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

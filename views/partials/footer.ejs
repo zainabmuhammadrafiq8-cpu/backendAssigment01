@@ -1,0 +1,63 @@
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="brand-name">Dummy<strong>JSON</strong> Clone</span>
+      <p>Built with Node.js, Express, EJS &amp; Native MongoDB (<code>MongoClient</code>).</p>
+    </div>
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/docs">Documentation</a>
+      <a href="/about">About</a>
+      <a href="/api/products" target="_blank">JSON API</a>
+    </div>
+    <div class="footer-status">
+      <span class="status-dot <%= typeof dbConnected !== 'undefined' && dbConnected ? 'online' : 'fallback' %>"></span>
+      <span><%= typeof dbConnected !== 'undefined' && dbConnected ? 'MongoDB Connected' : 'Local Mock Store Active' %></span>
+    </div>
+  </div>
+</footer>
+
+<!-- Interactive API Quick-Preview Modal (Triggered when clicking any Resource Card!) -->
+<div class="modal-backdrop" id="apiModalBackdrop" aria-hidden="true">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-header">
+      <div>
+        <span class="badge-method">GET</span>
+        <h3 id="modalTitle">Users API Endpoints</h3>
+      </div>
+      <button class="modal-close" id="closeModalBtn" aria-label="Close modal">&times;</button>
+    </div>
+
+    <div class="modal-body">
+      <p class="modal-subtitle">Click an endpoint below to test live JSON output right from your server:</p>
+
+      <div class="modal-endpoint-tabs" id="modalEndpointTabs">
+        <!-- Populated dynamically via JS when clicking Products, Users, Posts, or Recipes -->
+      </div>
+
+      <div class="modal-url-bar">
+        <code id="modalEndpointUrl">/api/users</code>
+        <div class="modal-url-actions">
+          <button class="btn-sm btn-copy" id="modalCopyBtn">Copy URL</button>
+          <a href="/api/users" target="_blank" class="btn-sm btn-open" id="modalOpenRawBtn">Open Raw JSON ↗</a>
+        </div>
+      </div>
+
+      <div class="code-box dark-box">
+        <div class="code-box-header">
+          <span>Live JSON Response</span>
+          <span class="status-200">200 OK</span>
+        </div>
+        <pre><code id="modalJsonOutput">Loading...</code></pre>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <a href="/docs" id="modalFullDocsLink" class="btn-primary">Explore Full Documentation &rarr;</a>
+    </div>
+  </div>
+</div>
+
+<script src="/js/main.js"></script>
+</body>
+</html>

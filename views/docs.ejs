@@ -1,0 +1,405 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<main class="docs-wrapper">
+  <div class="container docs-layout">
+    <!-- Left Sidebar Navigation (Responsive on Mobile) -->
+    <aside class="docs-sidebar">
+      <div class="sidebar-group">
+        <h4>Getting Started</h4>
+        <a href="#intro" class="sidebar-link active">Introduction</a>
+        <a href="#pagination" class="sidebar-link">Limit &amp; Skip</a>
+      </div>
+
+      <div class="sidebar-group">
+        <h4>Resources</h4>
+        <a href="#products" class="sidebar-link" data-jump="products">
+          <span class="dot dot-coral"></span> Products
+        </a>
+        <a href="#users" class="sidebar-link" data-jump="users">
+          <span class="dot dot-indigo"></span> Users
+        </a>
+        <a href="#posts" class="sidebar-link" data-jump="posts">
+          <span class="dot dot-pink"></span> Posts
+        </a>
+        <a href="#recipes" class="sidebar-link" data-jump="recipes">
+          <span class="dot dot-purple"></span> Recipes
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Documentation Content -->
+    <div class="docs-content">
+      <section id="intro" class="doc-block">
+        <span class="hero-pill">API Reference v1.0</span>
+        <h1>DummyJSON Clone Documentation</h1>
+        <p>
+          All endpoints return structured JSON responses over HTTP <code>GET</code>. You can test every endpoint interactively right inside this documentation page or open the raw JSON URL directly in your browser.
+        </p>
+
+        <div class="info-banner" id="pagination">
+          <strong>Query Parameters:</strong> Append <code>?limit=5&amp;skip=0</code> to any list endpoint to paginate results, or <code>?q=keyword</code> to search records.
+        </div>
+      </section>
+
+      <!-- CATEGORY 1: PRODUCTS -->
+      <section id="products" class="doc-category">
+        <div class="doc-cat-header">
+          <h2>Products</h2>
+          <span class="cat-badge badge-coral">GET /api/products</span>
+        </div>
+
+        <!-- Get All Products -->
+        <div class="endpoint-card">
+          <div class="endpoint-top">
+            <div>
+              <span class="badge-method">GET</span>
+              <h3>Get all products</h3>
+            </div>
+            <button class="btn-try-live" data-endpoint="/api/products?limit=2" data-output="out-products-all">▶ Run Live</button>
+          </div>
+          <p class="endpoint-desc">Returns a paginated list of products along with <code>total</code>, <code>skip</code>, and <code>limit</code> metadata.</p>
+
+          <div class="code-box dark-box">
+            <div class="code-box-header">
+              <span>Fetch Example (JavaScript)</span>
+              <button class="copy-snippet-btn" data-target="code-products-all">Copy</button>
+            </div>
+            <pre><code id="code-products-all">fetch('<%= baseUrl %>/api/products')
+  .then(res => res.json())
+  .then(console.log);</code></pre>
+          </div>
+
+          <div class="code-box output-box">
+            <div class="code-box-header">
+              <span>Sample JSON Response</span>
+              <a href="/api/products" target="_blank" class="raw-link">Open /api/products ↗</a>
+            </div>
+            <pre><code id="out-products-all">{
+  "products": [
+    {
+      "id": 1,
+      "title": "Essence Mascara Lash Princess",
+      "category": "beauty",
+      "price": 9.99,
+      "rating": 4.94,
+      "stock": 5
+    }
+  ],
+  "total": 8,
+  "skip": 0,
+  "limit": 10
+}</code></pre>
+          </div>
+        </div>
+
+        <!-- Get Single Product -->
+        <div class="endpoint-card">
+          <div class="endpoint-top">
+            <div>
+              <span class="badge-method">GET</span>
+              <h3>Get a single product</h3>
+            </div>
+            <button class="btn-try-live" data-endpoint="/api/products/1" data-output="out-products-single">▶ Run Live</button>
+          </div>
+          <p class="endpoint-desc">Pass a numeric product <code>:id</code> (e.g. <code>/api/products/1</code>) to retrieve a single product object.</p>
+
+          <div class="code-box dark-box">
+            <div class="code-box-header">
+              <span>Fetch Example (JavaScript)</span>
+              <button class="copy-snippet-btn" data-target="code-products-single">Copy</button>
+            </div>
+            <pre><code id="code-products-single">fetch('<%= baseUrl %>/api/products/1')
+  .then(res => res.json())
+  .then(console.log);</code></pre>
+          </div>
+
+          <div class="code-box output-box">
+            <div class="code-box-header">
+              <span>Sample JSON Response</span>
+              <a href="/api/products/1" target="_blank" class="raw-link">Open /api/products/1 ↗</a>
+            </div>
+            <pre><code id="out-products-single">{
+  "id": 1,
+  "title": "Essence Mascara Lash Princess",
+  "description": "The Essence Mascara Lash Princess is a popular mascara...",
+  "category": "beauty",
+  "price": 9.99,
+  "brand": "Essence"
+}</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- CATEGORY 2: USERS -->
+      <section id="users" class="doc-category">
+        <div class="doc-cat-header">
+          <h2>Users</h2>
+          <span class="cat-badge badge-indigo">GET /api/users</span>
+        </div>
+
+        <!-- Get All Users -->
+        <div class="endpoint-card">
+          <div class="endpoint-top">
+            <div>
+              <span class="badge-method">GET</span>
+              <h3>Get all users</h3>
+            </div>
+            <button class="btn-try-live" data-endpoint="/api/users?limit=2" data-output="out-users-all">▶ Run Live</button>
+          </div>
+          <p class="endpoint-desc">Returns paginated user profiles including contact details, role, address, and company info.</p>
+
+          <div class="code-box dark-box">
+            <div class="code-box-header">
+              <span>Fetch Example (JavaScript)</span>
+              <button class="copy-snippet-btn" data-target="code-users-all">Copy</button>
+            </div>
+            <pre><code id="code-users-all">fetch('<%= baseUrl %>/api/users')
+  .then(res => res.json())
+  .then(console.log);</code></pre>
+          </div>
+
+          <div class="code-box output-box">
+            <div class="code-box-header">
+              <span>Sample JSON Response</span>
+              <a href="/api/users" target="_blank" class="raw-link">Open /api/users ↗</a>
+            </div>
+            <pre><code id="out-users-all">{
+  "users": [
+    {
+      "id": 1,
+      "firstName": "Emily",
+      "lastName": "Johnson",
+      "age": 28,
+      "email": "emily.johnson@x.dummyjson.com",
+      "username": "emilys",
+      "role": "admin"
+    }
+  ],
+  "total": 6,
+  "skip": 0,
+  "limit": 10
+}</code></pre>
+          </div>
+        </div>
+
+        <!-- Get Single User -->
+        <div class="endpoint-card">
+          <div class="endpoint-top">
+            <div>
+              <span class="badge-method">GET</span>
+              <h3>Get a single user</h3>
+            </div>
+            <button class="btn-try-live" data-endpoint="/api/users/1" data-output="out-users-single">▶ Run Live</button>
+          </div>
+          <p class="endpoint-desc">Retrieve full profile data for a specific user by numeric <code>:id</code>.</p>
+
+          <div class="code-box dark-box">
+            <div class="code-box-header">
+              <span>Fetch Example (JavaScript)</span>
+              <button class="copy-snippet-btn" data-target="code-users-single">Copy</button>
+            </div>
+            <pre><code id="code-users-single">fetch('<%= baseUrl %>/api/users/1')
+  .then(res => res.json())
+  .then(console.log);</code></pre>
+          </div>
+
+          <div class="code-box output-box">
+            <div class="code-box-header">
+              <span>Sample JSON Response</span>
+              <a href="/api/users/1" target="_blank" class="raw-link">Open /api/users/1 ↗</a>
+            </div>
+            <pre><code id="out-users-single">{
+  "id": 1,
+  "firstName": "Emily",
+  "lastName": "Johnson",
+  "age": 28,
+  "gender": "female",
+  "email": "emily.johnson@x.dummyjson.com",
+  "phone": "+81 965-431-3024"
+}</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- CATEGORY 3: POSTS -->
+      <section id="posts" class="doc-category">
+        <div class="doc-cat-header">
+          <h2>Posts</h2>
+          <span class="cat-badge badge-pink">GET /api/posts</span>
+        </div>
+
+        <!-- Get All Posts -->
+        <div class="endpoint-card">
+          <div class="endpoint-top">
+            <div>
+              <span class="badge-method">GET</span>
+              <h3>Get all posts</h3>
+            </div>
+            <button class="btn-try-live" data-endpoint="/api/posts?limit=2" data-output="out-posts-all">▶ Run Live</button>
+          </div>
+          <p class="endpoint-desc">Returns paginated blog/social posts with title, body, tags, reactions, and views.</p>
+
+          <div class="code-box dark-box">
+            <div class="code-box-header">
+              <span>Fetch Example (JavaScript)</span>
+              <button class="copy-snippet-btn" data-target="code-posts-all">Copy</button>
+            </div>
+            <pre><code id="code-posts-all">fetch('<%= baseUrl %>/api/posts')
+  .then(res => res.json())
+  .then(console.log);</code></pre>
+          </div>
+
+          <div class="code-box output-box">
+            <div class="code-box-header">
+              <span>Sample JSON Response</span>
+              <a href="/api/posts" target="_blank" class="raw-link">Open /api/posts ↗</a>
+            </div>
+            <pre><code id="out-posts-all">{
+  "posts": [
+    {
+      "id": 1,
+      "title": "His mother had always taught him",
+      "tags": ["history", "american", "crime"],
+      "reactions": { "likes": 192, "dislikes": 25 },
+      "views": 305,
+      "userId": 121
+    }
+  ],
+  "total": 6,
+  "skip": 0,
+  "limit": 10
+}</code></pre>
+          </div>
+        </div>
+
+        <!-- Get Single Post -->
+        <div class="endpoint-card">
+          <div class="endpoint-top">
+            <div>
+              <span class="badge-method">GET</span>
+              <h3>Get a single post</h3>
+            </div>
+            <button class="btn-try-live" data-endpoint="/api/posts/1" data-output="out-posts-single">▶ Run Live</button>
+          </div>
+          <p class="endpoint-desc">Fetch a single post by its numeric <code>:id</code>.</p>
+
+          <div class="code-box dark-box">
+            <div class="code-box-header">
+              <span>Fetch Example (JavaScript)</span>
+              <button class="copy-snippet-btn" data-target="code-posts-single">Copy</button>
+            </div>
+            <pre><code id="code-posts-single">fetch('<%= baseUrl %>/api/posts/1')
+  .then(res => res.json())
+  .then(console.log);</code></pre>
+          </div>
+
+          <div class="code-box output-box">
+            <div class="code-box-header">
+              <span>Sample JSON Response</span>
+              <a href="/api/posts/1" target="_blank" class="raw-link">Open /api/posts/1 ↗</a>
+            </div>
+            <pre><code id="out-posts-single">{
+  "id": 1,
+  "title": "His mother had always taught him",
+  "body": "His mother had always taught him not to ever think of himself as better than others...",
+  "tags": ["history", "american", "crime"],
+  "views": 305
+}</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- CATEGORY 4: RECIPES -->
+      <section id="recipes" class="doc-category">
+        <div class="doc-cat-header">
+          <h2>Recipes</h2>
+          <span class="cat-badge badge-purple">GET /api/recipes</span>
+        </div>
+
+        <!-- Get All Recipes -->
+        <div class="endpoint-card">
+          <div class="endpoint-top">
+            <div>
+              <span class="badge-method">GET</span>
+              <h3>Get all recipes</h3>
+            </div>
+            <button class="btn-try-live" data-endpoint="/api/recipes?limit=2" data-output="out-recipes-all">▶ Run Live</button>
+          </div>
+          <p class="endpoint-desc">Returns paginated culinary recipes with ingredients, step-by-step instructions, prep time, and cuisine tags.</p>
+
+          <div class="code-box dark-box">
+            <div class="code-box-header">
+              <span>Fetch Example (JavaScript)</span>
+              <button class="copy-snippet-btn" data-target="code-recipes-all">Copy</button>
+            </div>
+            <pre><code id="code-recipes-all">fetch('<%= baseUrl %>/api/recipes')
+  .then(res => res.json())
+  .then(console.log);</code></pre>
+          </div>
+
+          <div class="code-box output-box">
+            <div class="code-box-header">
+              <span>Sample JSON Response</span>
+              <a href="/api/recipes" target="_blank" class="raw-link">Open /api/recipes ↗</a>
+            </div>
+            <pre><code id="out-recipes-all">{
+  "recipes": [
+    {
+      "id": 1,
+      "name": "Classic Margherita Pizza",
+      "prepTimeMinutes": 20,
+      "cookTimeMinutes": 15,
+      "difficulty": "Easy",
+      "cuisine": "Italian"
+    }
+  ],
+  "total": 6,
+  "skip": 0,
+  "limit": 10
+}</code></pre>
+          </div>
+        </div>
+
+        <!-- Get Single Recipe -->
+        <div class="endpoint-card">
+          <div class="endpoint-top">
+            <div>
+              <span class="badge-method">GET</span>
+              <h3>Get a single recipe</h3>
+            </div>
+            <button class="btn-try-live" data-endpoint="/api/recipes/1" data-output="out-recipes-single">▶ Run Live</button>
+          </div>
+          <p class="endpoint-desc">Fetch complete ingredients and cooking instructions for a single recipe by numeric <code>:id</code>.</p>
+
+          <div class="code-box dark-box">
+            <div class="code-box-header">
+              <span>Fetch Example (JavaScript)</span>
+              <button class="copy-snippet-btn" data-target="code-recipes-single">Copy</button>
+            </div>
+            <pre><code id="code-recipes-single">fetch('<%= baseUrl %>/api/recipes/1')
+  .then(res => res.json())
+  .then(console.log);</code></pre>
+          </div>
+
+          <div class="code-box output-box">
+            <div class="code-box-header">
+              <span>Sample JSON Response</span>
+              <a href="/api/recipes/1" target="_blank" class="raw-link">Open /api/recipes/1 ↗</a>
+            </div>
+            <pre><code id="out-recipes-single">{
+  "id": 1,
+  "name": "Classic Margherita Pizza",
+  "ingredients": ["Pizza dough", "Tomato sauce", "Fresh mozzarella cheese"],
+  "prepTimeMinutes": 20,
+  "cookTimeMinutes": 15,
+  "cuisine": "Italian"
+}</code></pre>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<%- include('partials/footer') %>
